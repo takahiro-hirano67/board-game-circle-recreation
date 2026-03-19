@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 
 export default function Home() {
 
+  // リダイレクト専用
   redirect("/game")
 
   return (

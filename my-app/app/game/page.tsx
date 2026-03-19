@@ -1,121 +1,220 @@
 "use client";
 
-// page.tsx
-// Next.js + Tailwind CSS の基本構成
-// 経営シミュレーションの進行画面のシンプル実装
-// ・上部: Canvaスライド表示領域（現在は枠のみ）
-// ・下部: A / B の選択肢ボタン
-// ・お金 / 信用のステータスを上部に表示
+import { useState } from "react";
+import Image from "next/image";
 
-import { useState, FC } from "react";
-import { useBeforeUnload } from "react-use"; // 誤リロード防止用
+// --- シナリオデータの定義 ---
+// ※全5問分のデータと新しいパス構造を反映
+const SCENARIO = [
+    {
+        id: "q1",
+        problemSlide: "/slides/problem/q1-problem.png",
+        choices: {
+            A: { label: "A: 値上げしてしっかり儲ける", moneyDiff: 200, trustDiff: -1, resultSlide1: "/slides/result/q1-A-result-1.png", resultSlide2: "/slides/result/q1-A-result-2.png" },
+            B: { label: "B: 値段はそのまま、工夫する", moneyDiff: 0, trustDiff: 2, resultSlide1: "/slides/result/q1-B-result-1.png", resultSlide2: "/slides/result/q1-B-result-2.png" },
+        },
+    },
+    {
+        id: "q2",
+        problemSlide: "/slides/problem/q2-problem.png",
+        choices: {
+            A: { label: "A: たっぷりイチゴ味", moneyDiff: 300, trustDiff: 1, resultSlide1: "/slides/result/q2-A-result-1.png", resultSlide2: "/slides/result/q2-A-result-2.png" },
+            B: { label: "B: お砂糖ゼロ健康お菓子", moneyDiff: 100, trustDiff: 3, resultSlide1: "/slides/result/q2-B-result-1.png", resultSlide2: "/slides/result/q2-B-result-2.png" },
+        },
+    },
+    {
+        id: "q3",
+        problemSlide: "/slides/problem/q3-problem.png",
+        choices: {
+            A: { label: "A: 地球にやさしいエコ素材", moneyDiff: -100, trustDiff: 4, resultSlide1: "/slides/result/q3-A-result-1.png", resultSlide2: "/slides/result/q3-A-result-2.png" },
+            B: { label: "B: 安い普通の素材", moneyDiff: 200, trustDiff: -1, resultSlide1: "/slides/result/q3-B-result-1.png", resultSlide2: "/slides/result/q3-B-result-2.png" },
+        },
+    },
+    {
+        id: "q4",
+        problemSlide: "/slides/problem/q4-problem.png",
+        choices: {
+            A: { label: "A: テレビCMをたくさん流す", moneyDiff: 200, trustDiff: 1, resultSlide1: "/slides/result/q4-A-result-1.png", resultSlide2: "/slides/result/q4-A-result-2.png" },
+            B: { label: "B: 新しい機械を買う", moneyDiff: -100, trustDiff: 3, resultSlide1: "/slides/result/q4-B-result-1.png", resultSlide2: "/slides/result/q4-B-result-2.png" },
+        },
+    },
+    {
+        id: "q5",
+        problemSlide: "/slides/problem/q5-problem.png",
+        choices: {
+            A: { label: "A: 楽しいパーティーを開く", moneyDiff: -100, trustDiff: 4, resultSlide1: "/slides/result/q5-A-result-1.png", resultSlide2: "/slides/result/q5-A-result-2.png" },
+            B: { label: "B: ひたすらお菓子を作る", moneyDiff: 300, trustDiff: -2, resultSlide1: "/slides/result/q5-B-result-1.png", resultSlide2: "/slides/result/q5-B-result-2.png" },
+        },
+    },
+];
 
-// Canvaスライドコンポーネント
-const CanvaSlide: FC<{ url: string }> = ({ url }) => (
-    <div className="w-full max-w-6xl aspect-video bg-white rounded-xl shadow-lg mb-6 overflow-hidden">
-        <iframe src={url} className="w-full h-full" allowFullScreen loading="lazy" />
-    </div>
-);
+// 進行フェーズの型定義
+type Phase = "title" | "intro1" | "intro2" | "problem" | "result1" | "result2" | "ending";
 
-// ボタンAコンポーネント
-const ChoiceButtonA: FC<{disabled: boolean, onChoiceA: () => void;}> = ({ disabled, onChoiceA,}) => (
-    <>
-      <button
-        onClick={onChoiceA}
-        disabled={disabled}
-        className="
-          bg-blue-500 hover:bg-blue-600
-          text-white font-bold rounded-xl py-4 shadow
-          active:scale-95 transition
-          disabled:opacity-50 disabled:cursor-not-allowed
-        "
-      >
-        選択肢 A
-      </button>
-    </>
-  );
-const ChoiceButtonB: FC<{disabled: boolean, onChoiceB: () => void;}> = ({ disabled, onChoiceB,}) => (
-    <>
-      <button
-        onClick={onChoiceB}
-        disabled={disabled}
-        className="
-          bg-red-500 hover:bg-red-600
-          text-white font-bold rounded-xl py-4 shadow
-          active:scale-95 transition
-          disabled:opacity-50 disabled:cursor-not-allowed
-        "
-      >
-        選択肢 B
-      </button>
-    </>
-  );
+export default function SimulationGame() {
+    // --- 状態管理 ---
+    const [money, setMoney] = useState(1000);
+    const [trust, setTrust] = useState(1);
 
+    const [phase, setPhase] = useState<Phase>("title");
+    const [currentStepIndex, setCurrentStepIndex] = useState(0);
+    const [selectedChoice, setSelectedChoice] = useState<"A" | "B" | null>(null);
 
+    // 現在の問題データ
+    const currentQuestion = SCENARIO[currentStepIndex];
 
-const isProgress = true
+    // --- アクションハンドラー ---
 
-export default function Page() {
-    // お金と信用のステータス
-    const [money, setMoney] = useState<number>(1000);
-    const [trust, setTrust] = useState<number>(1);
+    // 1. タイトルから導入1へ
+    const handleNextToIntro1 = () => setPhase("intro1");
+    // 2. 導入1から導入2へ
+    const handleNextToIntro2 = () => setPhase("intro2");
+    // 3. 導入2からゲーム開始（第1問へ）
+    const handleStartGame = () => setPhase("problem");
 
-    // 進行状況
-    type Step = "1" | "2-A" | "2-B" | "3-A" | "3-B" | "4-A" | "4-B" | "5"
-    const [step, setStep] = useState<Step>("1");
+    // 4. AかBを選択した時（結果1へ移行）
+    const handleChoice = (choice: "A" | "B") => {
+        setSelectedChoice(choice);
+        setPhase("result1"); // この時点ではまだパラメーターは動かさない
+    };
 
-    // 誤操作防止
-    const [isLocked, setIsLocked] = useState(false); // クリック
-    useBeforeUnload(isProgress); // リロード
+    // 5. 結果発表を見る時（結果2へ移行＆パラメーター更新）
+    const handleShowResult = () => {
+        if (!selectedChoice) return;
+        const diff = currentQuestion.choices[selectedChoice];
 
+        // ここでパラメーターを更新することで、結果2のスライド表示と同時にゲージが動く
+        setMoney((prev) => prev + diff.moneyDiff);
+        setTrust((prev) => prev + diff.trustDiff);
 
-    // 選択肢 A / B のハンドラ（選択肢 A の結果に応じて値（お金/信用/ステップ）を変更する）
-    const handleChoice = (moneyValue: number, trustValue: number, nextStep: Step) => {
-        if (isLocked) return;
-        setIsLocked(true);
-        // 値反映
-        setMoney((prev) => prev + moneyValue);
-        setTrust((prev) => prev + trustValue);
-        setStep(nextStep);
-        // 1秒待機(連打防止)
-        setTimeout(() => {
-          setIsLocked(false);
-    }, 1000);
+        setPhase("result2");
+    };
+
+    // 6. 次の問題、またはエンディングへ
+    const handleNextQuestion = () => {
+        if (currentStepIndex < SCENARIO.length - 1) {
+            setCurrentStepIndex((prev) => prev + 1);
+            setSelectedChoice(null);
+            setPhase("problem");
+        } else {
+            setPhase("ending");
+        }
+    };
+
+    // エンディングの判定ロジック
+    const getEndingSlide = () => {
+        // ※最終的なバランスに合わせて調整してください
+        if (trust >= 8) return "/slides/ending/end-love.png"; // 愛され企業エンド
+        if (money >= 1600) return "/slides/ending/end-big.png"; // ビッグ企業エンド
+        return "/slides/ending/end-balance.png"; // バランス企業エンド
+    };
+
+    // 表示するスライド画像のパスを決定
+    const currentSlideSrc = () => {
+        switch (phase) {
+            case "title":
+                return "/slides/title/title.png";
+            case "intro1":
+                return "/slides/intro/intro-1.png";
+            case "intro2":
+                return "/slides/intro/intro-2.png";
+            case "problem":
+                return currentQuestion.problemSlide;
+            case "result1":
+                return currentQuestion.choices[selectedChoice!].resultSlide1;
+            case "result2":
+                return currentQuestion.choices[selectedChoice!].resultSlide2;
+            case "ending":
+                return getEndingSlide();
+            default:
+                return "";
+        }
     };
 
     return (
-        <main className="flex flex-col items-center justify-between min-h-screen bg-zinc-50/50 p-4">
-            {/* ステータス表示 ------------------------------------------------------ */}
-            <div className="w-full max-w-6xl flex justify-between mb-4 text-lg font-bold">
-                <div className="bg-white rounded-xl shadow px-4 py-2">
-                    お金: <span className="text-green-600">{money}</span>
-                </div>
-                <div className="bg-white rounded-xl shadow px-4 py-2">
-                    信用: <span className="text-blue-600">{trust}</span>
+        <div className="flex flex-col h-screen w-full bg-gray-900 text-white font-sans overflow-hidden">
+
+            {/* --- 上部：スライド表示エリア --- */}
+            <div className="grow bg-gray-100 p-6 flex flex-col">
+                <div className="relative w-full grow">
+                    <Image
+                        key={currentSlideSrc()} // 強制再描画
+                        src={currentSlideSrc()}
+                        alt="slide"
+                        fill
+                        className="object-contain"
+                        priority
+                        unoptimized={true} // Next.jsの画像最適化（キャッシュ）を無効化して確実に生の画像を表示させる
+                    />
                 </div>
             </div>
 
-            {/* Canva スライド表示領域（仮） -------------------------------------- */}
+            {/* --- 下部：コントロール＆ステータスエリア --- */}
+            <div className="h-64 bg-white text-gray-800 flex flex-col p-6 shadow-inner">
+                {/* ステータスバー（お金・信用） */}
+                <div className="flex justify-around items-center mb-6 bg-gray-100 p-4 rounded-xl shadow-sm">
+                    <div className="flex items-center gap-4">
+                        <span className="text-4xl">💰</span>
+                        <div>
+                            <p className="text-sm font-bold text-gray-500">かいしゃのお金</p>
+                            <p className="text-4xl font-extrabold text-yellow-600 transition-all duration-500">{money}</p>
+                        </div>
+                    </div>
+                    <div className="flex items-center gap-4">
+                        <span className="text-4xl">💖</span>
+                        <div>
+                            <p className="text-sm font-bold text-gray-500">みんなからの信用</p>
+                            <p className="text-4xl font-extrabold text-pink-500 transition-all duration-500">{trust}</p>
+                        </div>
+                    </div>
+                </div>
 
-            {step === "1" && <CanvaSlide url="https://www.canva.com/design/DAG7cqBxG9g/R55aTLCPpiKG-zo_LPPEdQ/view?embed" />}
-            {step === "2-A" && <CanvaSlide url="https://www.canva.com/design/DAG7jRoZoYo/STrItCEZyaUsR1Z_vOcbpQ/view?embed" />}
-            {step === "2-B" && <CanvaSlide url="https://www.canva.com/design/DAG7jtVMQLU/8rftrHKOGb08V_94g1mu4A/view?embed" />}
+                {/* コントロールボタンエリア */}
+                <div className="flex justify-center items-center grow gap-8">
+                    {phase === "title" && (
+                        <button onClick={handleNextToIntro1} className="bg-gray-600 hover:bg-gray-500 text-white text-3xl font-bold py-4 px-16 rounded-full shadow-lg transition-transform transform hover:scale-105">
+                            次へすすむ ➔
+                        </button>
+                    )}
 
-            {/* 選択肢 A / B ------------------------------------------------------- */}
-            <div className="w-full max-w-3xl grid grid-cols-2 gap-4">
-                {step === "1" && (
-                    <>
-                      <ChoiceButtonA disabled={isLocked} onChoiceA={() => handleChoice(100, 1, "2-A")} />
-                      <ChoiceButtonB disabled={isLocked} onChoiceB={() => handleChoice(50, 0, "2-B")} />
-                    </>
-                )}
-                {(step === "2-A" || step === "2-B") && (
-                    <>
-                      <ChoiceButtonA disabled={isLocked} onChoiceA={() => handleChoice(100, 1, "2-A")} />
-                      <ChoiceButtonB disabled={isLocked} onChoiceB={() => handleChoice(50, 0, "2-B")} />
-                    </>
-                )}
+                    {phase === "intro1" && (
+                        <button onClick={handleNextToIntro2} className="bg-gray-600 hover:bg-gray-500 text-white text-3xl font-bold py-4 px-16 rounded-full shadow-lg transition-transform transform hover:scale-105">
+                            次へすすむ ➔
+                        </button>
+                    )}
+
+                    {phase === "intro2" && (
+                        <button onClick={handleStartGame} className="bg-blue-600 hover:bg-blue-500 text-white text-3xl font-bold py-4 px-16 rounded-full shadow-lg transition-transform transform hover:scale-105">
+                            ゲームをはじめる！
+                        </button>
+                    )}
+
+                    {phase === "problem" && (
+                        <>
+                            <button onClick={() => handleChoice("A")} className="flex-1 bg-red-500 hover:bg-red-400 text-white text-2xl font-bold py-6 px-8 rounded-2xl shadow-lg border-b-8 border-red-700 active:border-b-0 active:translate-y-2 transition-all">
+                                {currentQuestion.choices.A.label}
+                            </button>
+                            <button onClick={() => handleChoice("B")} className="flex-1 bg-blue-500 hover:bg-blue-400 text-white text-2xl font-bold py-6 px-8 rounded-2xl shadow-lg border-b-8 border-blue-700 active:border-b-0 active:translate-y-2 transition-all">
+                                {currentQuestion.choices.B.label}
+                            </button>
+                        </>
+                    )}
+
+                    {phase === "result1" && (
+                        <button onClick={handleShowResult} className="bg-orange-500 hover:bg-orange-400 text-white text-3xl font-bold py-4 px-16 rounded-full shadow-lg transition-transform transform hover:scale-105">
+                            結果を見る！ 👀
+                        </button>
+                    )}
+
+                    {phase === "result2" && (
+                        <button onClick={handleNextQuestion} className="bg-green-500 hover:bg-green-400 text-white text-3xl font-bold py-4 px-16 rounded-full shadow-lg transition-transform transform hover:scale-105">
+                            {currentStepIndex < SCENARIO.length - 1 ? "次の問題へすすむ ➔" : "運命の結果発表へ！ ➔"}
+                        </button>
+                    )}
+
+                    {phase === "ending" && <div className="text-3xl font-bold text-gray-700 bg-yellow-100 py-4 px-8 rounded-full">🎉 卒業おめでとう！社長、お疲れ様でした！ 🎉</div>}
+                </div>
             </div>
-        </main>
+        </div>
     );
 }

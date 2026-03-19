@@ -29,6 +29,6 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "**/*.mts"
-, "app/game/page.tsx"  ],
+, "app/v1/page.tsx"  ],
   "exclude": ["node_modules"]
 }

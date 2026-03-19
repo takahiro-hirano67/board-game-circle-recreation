@@ -1,0 +1,595 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+.gitignore
+my-app/.gitignore
+my-app/app/favicon.ico
+my-app/app/game/page.tsx
+my-app/app/globals.css
+my-app/app/layout.tsx
+my-app/app/page.tsx
+my-app/eslint.config.mjs
+my-app/next.config.ts
+my-app/package.json
+my-app/postcss.config.mjs
+my-app/public/slides/ending/end-balance.png
+my-app/public/slides/ending/end-big.png
+my-app/public/slides/ending/end-love.png
+my-app/public/slides/intro/intro-1.png
+my-app/public/slides/intro/intro-2.png
+my-app/public/slides/problem/q1-problem.png
+my-app/public/slides/problem/q2-problem.png
+my-app/public/slides/problem/q3-problem.png
+my-app/public/slides/problem/q4-problem.png
+my-app/public/slides/problem/q5-problem.png
+my-app/public/slides/result/q1-A-result-1.png
+my-app/public/slides/result/q1-A-result-2.png
+my-app/public/slides/result/q1-B-result-1.png
+my-app/public/slides/result/q1-B-result-2.png
+my-app/public/slides/result/q2-A-result-1.png
+my-app/public/slides/result/q2-A-result-2.png
+my-app/public/slides/result/q2-B-result-1.png
+my-app/public/slides/result/q2-B-result-2.png
+my-app/public/slides/result/q3-A-result-1.png
+my-app/public/slides/result/q3-A-result-2.png
+my-app/public/slides/result/q3-B-result-1.png
+my-app/public/slides/result/q3-B-result-2.png
+my-app/public/slides/result/q4-A-result-1.png
+my-app/public/slides/result/q4-A-result-2.png
+my-app/public/slides/result/q4-B-result-1.png
+my-app/public/slides/result/q4-B-result-2.png
+my-app/public/slides/result/q5-A-result-1.png
+my-app/public/slides/result/q5-A-result-2.png
+my-app/public/slides/result/q5-B-result-1.png
+my-app/public/slides/result/q5-B-result-2.png
+my-app/public/slides/title/title.png
+my-app/tsconfig.json
+README.md
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path=".gitignore">
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# local env files
+.env*.local
+.env
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+</file>
+
+<file path="my-app/.gitignore">
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+</file>
+
+<file path="my-app/app/game/page.tsx">
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+
+// --- シナリオデータの定義 ---
+// ※実際のスライドファイル名やテキストに合わせて調整
+const SCENARIO = [
+    {
+        id: "q1",
+        problemSlide: "/slides/q1-problem.png",
+        choices: {
+            A: { label: "A: 値上げしてしっかり儲ける", moneyDiff: 200, trustDiff: -1, resultSlide: "/slides/q1-a-result.png" },
+            B: { label: "B: 値段はそのまま、工夫する", moneyDiff: 0, trustDiff: 2, resultSlide: "/slides/q1-b-result.png" },
+        },
+    },
+    {
+        id: "q2",
+        problemSlide: "/slides/q2-problem.png",
+        choices: {
+            A: { label: "A: たっぷりイチゴ味", moneyDiff: 300, trustDiff: 1, resultSlide: "/slides/q2-a-result.png" },
+            B: { label: "B: お砂糖ゼロ健康お菓子", moneyDiff: 100, trustDiff: 3, resultSlide: "/slides/q2-b-result.png" },
+        },
+    },
+    // 必要に応じてq3, q4, q5を追加...
+];
+
+export default function SimulationGame() {
+    // --- 状態管理 ---
+    const [money, setMoney] = useState(1000);
+    const [trust, setTrust] = useState(1);
+
+    // phase: 'intro' (導入) | 'problem' (問題表示) | 'result' (結果表示) | 'ending' (エンディング)
+    const [phase, setPhase] = useState<"intro" | "problem" | "result" | "ending">("intro");
+    const [currentStepIndex, setCurrentStepIndex] = useState(0);
+    const [selectedChoice, setSelectedChoice] = useState<"A" | "B" | null>(null);
+
+    // 現在の問題データ
+    const currentQuestion = SCENARIO[currentStepIndex];
+
+    // --- アクションハンドラー ---
+    const handleStart = () => {
+        setPhase("problem");
+    };
+
+    const handleChoice = (choice: "A" | "B") => {
+        const diff = currentQuestion.choices[choice];
+        setSelectedChoice(choice);
+        // パラメータの更新
+        setMoney((prev) => prev + diff.moneyDiff);
+        setTrust((prev) => prev + diff.trustDiff);
+        // 結果フェーズへ移行
+        setPhase("result");
+    };
+
+    const handleNext = () => {
+        if (currentStepIndex < SCENARIO.length - 1) {
+            // 次の問題へ
+            setCurrentStepIndex((prev) => prev + 1);
+            setSelectedChoice(null);
+            setPhase("problem");
+        } else {
+            // 全問終了したらエンディングへ
+            setPhase("ending");
+        }
+    };
+
+    // エンディングの判定ロジック
+    const getEndingSlide = () => {
+        // ※ここの条件は実際のパラメータ変動に合わせて調整してください
+        if (trust >= 8) return "/slides/end-love.png"; // 愛され企業エンド
+        if (money >= 1500) return "/slides/end-big.png"; // ビッグ企業エンド
+        return "/slides/end-balance.png"; // バランス企業エンド
+    };
+
+    // 表示するスライド画像のパスを決定
+    const currentSlideSrc = () => {
+        if (phase === "intro") return "/slides/intro/intro-1.png";
+        if (phase === "ending") return getEndingSlide();
+        if (phase === "problem") return currentQuestion.problemSlide;
+        if (phase === "result" && selectedChoice) return currentQuestion.choices[selectedChoice].resultSlide;
+        return "";
+    };
+
+    return (
+        <div className="flex flex-col h-screen w-full bg-gray-900 text-white font-sans overflow-hidden">
+
+                {/* --- 上部：スライド表示エリア --- */}
+            <div className="grow bg-gray-50 p-6 flex flex-col">
+                {/* Imageをfillで広げるための基準となるコンテナ。
+                  w-full h-full で親要素（p-6の内側）いっぱいに広げ、
+                  relative をつけることで Image の基準点にします。
+                */}
+                <div className="relative w-full grow">
+                    <Image 
+                        src={currentSlideSrc()} 
+                        alt="slide" 
+                        fill // layout="fill" は Next.js 13以降非推奨になったため、こちらの boolean プロパティを使用します
+                        className="object-contain" // ★これが超重要：アスペクト比を保ったまま限界まで拡大するCSS
+                        priority 
+                    />
+                </div>
+                
+            </div>
+            {/* --- 下部：コントロール＆ステータスエリア --- */}
+            <div className="h-64 bg-white text-gray-800 flex flex-col p-6">
+                {/* ステータスバー（お金・信用） */}
+                <div className="flex justify-around items-center mb-6 bg-gray-100 p-4 rounded-xl shadow-sm">
+                    <div className="flex items-center gap-4">
+                        <span className="text-4xl">💰</span>
+                        <div>
+                            <p className="text-sm font-bold text-gray-500">かいしゃのお金</p>
+                            <p className="text-4xl font-extrabold text-yellow-600">{money}</p>
+                        </div>
+                    </div>
+                    <div className="flex items-center gap-4">
+                        <span className="text-4xl">💖</span>
+                        <div>
+                            <p className="text-sm font-bold text-gray-500">みんなからの信用</p>
+                            <p className="text-4xl font-extrabold text-pink-500">{trust}</p>
+                        </div>
+                    </div>
+                </div>
+
+                {/* コントロールボタンエリア */}
+                <div className="flex justify-center items-center grow gap-8">
+                    {phase === "intro" && (
+                        <button onClick={handleStart} className="bg-blue-600 hover:bg-blue-500 text-white text-3xl font-bold py-4 px-16 rounded-full shadow-lg transition-transform transform hover:scale-105">
+                            ゲームをはじめる！
+                        </button>
+                    )}
+
+                    {phase === "problem" && (
+                        <>
+                            <button onClick={() => handleChoice("A")} className="flex-1 bg-red-500 hover:bg-red-400 text-white text-2xl font-bold py-6 px-8 rounded-2xl shadow-lg border-b-8 border-red-700 active:border-b-0 active:translate-y-2 transition-all">
+                                {currentQuestion.choices.A.label}
+                            </button>
+                            <button onClick={() => handleChoice("B")} className="flex-1 bg-blue-500 hover:bg-blue-400 text-white text-2xl font-bold py-6 px-8 rounded-2xl shadow-lg border-b-8 border-blue-700 active:border-b-0 active:translate-y-2 transition-all">
+                                {currentQuestion.choices.B.label}
+                            </button>
+                        </>
+                    )}
+
+                    {phase === "result" && (
+                        <button onClick={handleNext} className="bg-green-500 hover:bg-green-400 text-white text-3xl font-bold py-4 px-16 rounded-full shadow-lg transition-transform transform hover:scale-105">
+                            次の問題へすすむ ➔
+                        </button>
+                    )}
+
+                    {phase === "ending" && <div className="text-2xl font-bold text-gray-700">ゲームクリア！お疲れ様でした！</div>}
+                </div>
+            </div>
+        </div>
+    );
+}
+</file>
+
+<file path="my-app/app/globals.css">
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+</file>
+
+<file path="my-app/app/layout.tsx">
+import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import "./globals.css";
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  title: "経営シミュレーションゲーム",
+  description: "6年生を送る会に実施する経営シミュレーションゲームで使用するアプリです。",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="ja" suppressHydrationWarning>
+      <body
+        suppressHydrationWarning
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      >
+        {children}
+      </body>
+    </html>
+  );
+}
+</file>
+
+<file path="my-app/app/page.tsx">
+import { redirect } from "next/navigation";
+
+export default function Home() {
+
+  // リダイレクト専用
+  redirect("/game")
+
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
+
+    </div>
+  );
+}
+</file>
+
+<file path="my-app/eslint.config.mjs">
+import { defineConfig, globalIgnores } from "eslint/config";
+import nextVitals from "eslint-config-next/core-web-vitals";
+import nextTs from "eslint-config-next/typescript";
+
+const eslintConfig = defineConfig([
+  ...nextVitals,
+  ...nextTs,
+  // Override default ignores of eslint-config-next.
+  globalIgnores([
+    // Default ignores of eslint-config-next:
+    ".next/**",
+    "out/**",
+    "build/**",
+    "next-env.d.ts",
+  ]),
+]);
+
+export default eslintConfig;
+</file>
+
+<file path="my-app/next.config.ts">
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  /* config options here */
+};
+
+export default nextConfig;
+</file>
+
+<file path="my-app/package.json">
+{
+  "name": "my-app",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "next": "16.0.10",
+    "react": "19.2.1",
+    "react-dom": "19.2.1",
+    "react-use": "^17.6.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.0.10",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}
+</file>
+
+<file path="my-app/postcss.config.mjs">
+const config = {
+  plugins: {
+    "@tailwindcss/postcss": {},
+  },
+};
+
+export default config;
+</file>
+
+<file path="my-app/tsconfig.json">
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": ["./*"]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
+    "**/*.mts"
+, "app/v1/page.tsx"  ],
+  "exclude": ["node_modules"]
+}
+</file>
+
+<file path="README.md">
+# board-game-circle-recreation
+
+6年生を送る会に実施する経営シミュレーションゲームで使用するアプリです。
+
+オフライン環境でもいいように、
+ローカルサーバーを立てて実行することを想定しています。
+
+## ディレクトリ構造
+
+
+```
+board-game-circle-recreation
+├─ my-app
+│  ├─ app
+│  │  ├─ favicon.ico
+│  │  ├─ game
+│  │  │  └─ page.tsx
+│  │  ├─ globals.css
+│  │  ├─ layout.tsx
+│  │  └─ page.tsx
+│  ├─ eslint.config.mjs
+│  ├─ next.config.ts
+│  ├─ package-lock.json
+│  ├─ package.json
+│  ├─ postcss.config.mjs
+│  ├─ public
+│  │  └─ slides
+│  │     ├─ ending
+│  │     │  ├─ end-balance.png
+│  │     │  ├─ end-big.png
+│  │     │  └─ end-love.png
+│  │     ├─ intro
+│  │     │  ├─ intro-1.png
+│  │     │  └─ intro-2.png
+│  │     ├─ problem
+│  │     │  ├─ q1-problem.png
+│  │     │  ├─ q2-problem.png
+│  │     │  ├─ q3-problem.png
+│  │     │  ├─ q4-problem.png
+│  │     │  └─ q5-problem.png
+│  │     ├─ result
+│  │     │  ├─ q1-A-result-1.png
+│  │     │  ├─ q1-A-result-2.png
+│  │     │  ├─ q1-B-result-1.png
+│  │     │  ├─ q1-B-result-2.png
+│  │     │  ├─ q2-A-result-1.png
+│  │     │  ├─ q2-A-result-2.png
+│  │     │  ├─ q2-B-result-1.png
+│  │     │  ├─ q2-B-result-2.png
+│  │     │  ├─ q3-A-result-1.png
+│  │     │  ├─ q3-A-result-2.png
+│  │     │  ├─ q3-B-result-1.png
+│  │     │  ├─ q3-B-result-2.png
+│  │     │  ├─ q4-A-result-1.png
+│  │     │  ├─ q4-A-result-2.png
+│  │     │  ├─ q4-B-result-1.png
+│  │     │  ├─ q4-B-result-2.png
+│  │     │  ├─ q5-A-result-1.png
+│  │     │  ├─ q5-A-result-2.png
+│  │     │  ├─ q5-B-result-1.png
+│  │     │  └─ q5-B-result-2.png
+│  │     └─ title
+│  │        └─ title.png
+│  └─ tsconfig.json
+├─ README.md
+└─ repomix-output.xml
+
+```
+</file>
+
+</files>
