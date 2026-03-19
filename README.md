@@ -7,7 +7,6 @@
 
 ## ディレクトリ構造
 
-
 ```
 board-game-circle-recreation
 ├─ my-app

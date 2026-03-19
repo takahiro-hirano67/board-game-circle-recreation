@@ -1,25 +1,27 @@
+// my-app/app/game/page.tsx
+
 "use client";
 
 import { useState } from "react";
 import Image from "next/image";
 
 // --- シナリオデータの定義 ---
-// ※全5問分のデータと新しいパス構造を反映
+
 const SCENARIO = [
     {
         id: "q1",
         problemSlide: "/slides/problem/q1-problem.png",
         choices: {
-            A: { label: "A: 値上げしてしっかり儲ける", moneyDiff: 200, trustDiff: -1, resultSlide1: "/slides/result/q1-A-result-1.png", resultSlide2: "/slides/result/q1-A-result-2.png" },
-            B: { label: "B: 値段はそのまま、工夫する", moneyDiff: 0, trustDiff: 2, resultSlide1: "/slides/result/q1-B-result-1.png", resultSlide2: "/slides/result/q1-B-result-2.png" },
+            A: { label: "A: たっぷりイチゴ味", moneyDiff: 300, trustDiff: 1, resultSlide1: "/slides/result/q1-A-result-1.png", resultSlide2: "/slides/result/q1-A-result-2.png" },
+            B: { label: "B: お砂糖ゼロ健康お菓子", moneyDiff: 100, trustDiff: 3, resultSlide1: "/slides/result/q1-B-result-1.png", resultSlide2: "/slides/result/q1-B-result-2.png" },
         },
     },
     {
         id: "q2",
         problemSlide: "/slides/problem/q2-problem.png",
         choices: {
-            A: { label: "A: たっぷりイチゴ味", moneyDiff: 300, trustDiff: 1, resultSlide1: "/slides/result/q2-A-result-1.png", resultSlide2: "/slides/result/q2-A-result-2.png" },
-            B: { label: "B: お砂糖ゼロ健康お菓子", moneyDiff: 100, trustDiff: 3, resultSlide1: "/slides/result/q2-B-result-1.png", resultSlide2: "/slides/result/q2-B-result-2.png" },
+            A: { label: "A: 値上げしてしっかり儲ける", moneyDiff: 200, trustDiff: -1, resultSlide1: "/slides/result/q2-A-result-1.png", resultSlide2: "/slides/result/q2-A-result-2.png" },
+            B: { label: "B: 値段はそのまま、工夫する", moneyDiff: 0, trustDiff: 2, resultSlide1: "/slides/result/q2-B-result-1.png", resultSlide2: "/slides/result/q2-B-result-2.png" },
         },
     },
     {
@@ -42,8 +44,8 @@ const SCENARIO = [
         id: "q5",
         problemSlide: "/slides/problem/q5-problem.png",
         choices: {
-            A: { label: "A: 楽しいパーティーを開く", moneyDiff: -100, trustDiff: 4, resultSlide1: "/slides/result/q5-A-result-1.png", resultSlide2: "/slides/result/q5-A-result-2.png" },
-            B: { label: "B: ひたすらお菓子を作る", moneyDiff: 300, trustDiff: -2, resultSlide1: "/slides/result/q5-B-result-1.png", resultSlide2: "/slides/result/q5-B-result-2.png" },
+            A: { label: "A: ひたすらお菓子を作る", moneyDiff: 300, trustDiff: -2, resultSlide1: "/slides/result/q5-A-result-1.png", resultSlide2: "/slides/result/q5-A-result-2.png" },
+            B: { label: "B: 楽しいパーティーを開く", moneyDiff: -100, trustDiff: 3, resultSlide1: "/slides/result/q5-B-result-1.png", resultSlide2: "/slides/result/q5-B-result-2.png" },
         },
     },
 ];
@@ -101,11 +103,10 @@ export default function SimulationGame() {
         }
     };
 
-    // エンディングの判定ロジック
+    // エンディングの判定ロジック（要調整）
     const getEndingSlide = () => {
-        // ※最終的なバランスに合わせて調整してください
-        if (trust >= 8) return "/slides/ending/end-love.png"; // 愛され企業エンド
-        if (money >= 1600) return "/slides/ending/end-big.png"; // ビッグ企業エンド
+        if (trust >= 12) return "/slides/ending/end-love.png"; // 愛され企業エンド
+        if (money >= 1800) return "/slides/ending/end-big.png"; // ビッグ企業エンド
         return "/slides/ending/end-balance.png"; // バランス企業エンド
     };
 
@@ -132,7 +133,7 @@ export default function SimulationGame() {
     };
 
     return (
-        <div className="flex flex-col h-screen w-full bg-gray-900 text-white font-sans overflow-hidden">
+        <div className="flex flex-col h-screen w-full bg-gray-900 text-white font-sans">
 
             {/* --- 上部：スライド表示エリア --- */}
             <div className="grow bg-gray-100 p-6 flex flex-col">
@@ -212,7 +213,12 @@ export default function SimulationGame() {
                         </button>
                     )}
 
-                    {phase === "ending" && <div className="text-3xl font-bold text-gray-700 bg-yellow-100 py-4 px-8 rounded-full">🎉 卒業おめでとう！社長、お疲れ様でした！ 🎉</div>}
+                    {phase === "ending" && (
+                        <div>
+                            <div className="text-3xl font-bold text-gray-700 bg-yellow-100 py-4 px-8 rounded-full">🎉 卒業おめでとう！社長、お疲れ様でした！ 🎉</div>
+                            <div className="mt-50">他のエンディングも見る</div>
+                        </div>
+                    )}
                 </div>
             </div>
         </div>
