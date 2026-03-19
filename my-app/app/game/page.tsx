@@ -1,5 +1,3 @@
-// my-app/app/game/page.tsx
-
 "use client";
 
 import { useState } from "react";
@@ -53,6 +51,9 @@ const SCENARIO = [
 // 進行フェーズの型定義
 type Phase = "title" | "intro1" | "intro2" | "problem" | "result1" | "result2" | "ending";
 
+// エンディングの種類
+type EndingType = "love" | "big" | "balance";
+
 export default function SimulationGame() {
     // --- 状態管理 ---
     const [money, setMoney] = useState(1000);
@@ -61,6 +62,9 @@ export default function SimulationGame() {
     const [phase, setPhase] = useState<Phase>("title");
     const [currentStepIndex, setCurrentStepIndex] = useState(0);
     const [selectedChoice, setSelectedChoice] = useState<"A" | "B" | null>(null);
+
+    // 手動で他のエンディングを見るためのステート（エンディングを迎えた後に他の結末も見たいという要望）
+    const [manualEnding, setManualEnding] = useState<EndingType | null>(null);
 
     // 現在の問題データ
     const currentQuestion = SCENARIO[currentStepIndex];
@@ -103,8 +107,14 @@ export default function SimulationGame() {
         }
     };
 
-    // エンディングの判定ロジック（要調整）
+    // エンディングの判定ロジック
     const getEndingSlide = () => {
+        // 手動でボタンが押されている場合は、その結末を優先して返す
+        if (manualEnding === "love") return "/slides/ending/end-love.png";
+        if (manualEnding === "big") return "/slides/ending/end-big.png";
+        if (manualEnding === "balance") return "/slides/ending/end-balance.png";
+
+        // 本来の結末（自動判定）
         if (trust >= 12) return "/slides/ending/end-love.png"; // 愛され企業エンド
         if (money >= 1800) return "/slides/ending/end-big.png"; // ビッグ企業エンド
         return "/slides/ending/end-balance.png"; // バランス企業エンド
@@ -213,10 +223,44 @@ export default function SimulationGame() {
                         </button>
                     )}
 
+                    {/* エンディング時のUI */}
                     {phase === "ending" && (
-                        <div>
-                            <div className="text-3xl font-bold text-gray-700 bg-yellow-100 py-4 px-8 rounded-full">🎉 卒業おめでとう！社長、お疲れ様でした！ 🎉</div>
-                            <div className="mt-50">他のエンディングも見る</div>
+                        <div className="flex flex-col items-center gap-2 w-full">
+                            <div className="text-2xl md:text-3xl font-bold text-gray-700 bg-yellow-100 py-2 px-8 rounded-full">
+                                🎉 卒業おめでとう！社長、お疲れ様でした！ 🎉
+                            </div>
+                            
+                            {/* 他の結末を見るためのボタン群 */}
+                            <div className="flex items-center gap-3 mt-2">
+                                <span className="text-sm font-bold text-gray-500">他の結末を見る：</span>
+                                <button 
+                                    onClick={() => setManualEnding("love")} 
+                                    className={`py-2 px-4 rounded-full font-bold transition-all ${manualEnding === "love" ? "bg-pink-600 text-white shadow-inner" : "bg-pink-100 text-pink-700 hover:bg-pink-200"}`}
+                                >
+                                    愛され企業
+                                </button>
+                                <button 
+                                    onClick={() => setManualEnding("big")} 
+                                    className={`py-2 px-4 rounded-full font-bold transition-all ${manualEnding === "big" ? "bg-blue-600 text-white shadow-inner" : "bg-blue-100 text-blue-700 hover:bg-blue-200"}`}
+                                >
+                                    ビッグ企業
+                                </button>
+                                <button 
+                                    onClick={() => setManualEnding("balance")} 
+                                    className={`py-2 px-4 rounded-full font-bold transition-all ${manualEnding === "balance" ? "bg-green-600 text-white shadow-inner" : "bg-green-100 text-green-700 hover:bg-green-200"}`}
+                                >
+                                    バランス企業
+                                </button>
+                                
+                                <div className="w-px h-6 bg-gray-300 mx-2"></div> {/* 区切り線 */}
+                                
+                                <button 
+                                    onClick={() => setManualEnding(null)} 
+                                    className={`py-2 px-4 rounded-full font-bold transition-all ${manualEnding === null ? "bg-gray-600 text-white shadow-inner" : "bg-gray-200 text-gray-700 hover:bg-gray-300"}`}
+                                >
+                                    自分たちの結末に戻す
+                                </button>
+                            </div>
                         </div>
                     )}
                 </div>
