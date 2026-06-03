@@ -1,71 +1,55 @@
-# board-game-circle-recreation
+# きみが社長だ！〜参加型経営シミュレーション〜
 
-6年生を送る会に実施する経営シミュレーションゲームで使用するアプリです。
+小学校の「6年生を送る会」向けに企画・開発した、参加型（マルチエンディング）の経営シミュレーションゲームです。
+子どもたちが「お菓子メーカーの社長」となり、経営課題に対して多数決で意思決定を行い、その結果に応じて会社の未来（エンディング）が分岐します。
 
-本番はオフライン環境でもいいように、
-ローカルサーバーを立てて実行することを想定しています。
+**Live Demo:** [https://board-game-circle-recreation.vercel.app/game](https://board-game-circle-recreation.vercel.app/game)
 
-ベースとなった画像(スライド)はNotebookLMで作成しています。
+---
 
-[Vercel](https://board-game-circle-recreation.vercel.app/game)
+## コンセプトと背景
 
-## ディレクトリ構造
+経営学部の学生による出し物として、「利益の追求」と「社会的責任（環境・ステークホルダーへの配慮）」という経営学のテーマを小学生向けに抽象化し、遊びながら学べる体験を目指しました。
 
-```
-board-game-circle-recreation
-├─ my-app
-│  ├─ app
-│  │  ├─ favicon.ico
-│  │  ├─ game
-│  │  │  └─ page.tsx
-│  │  ├─ globals.css
-│  │  ├─ layout.tsx
-│  │  └─ page.tsx
-│  ├─ eslint.config.mjs
-│  ├─ next.config.ts
-│  ├─ package-lock.json
-│  ├─ package.json
-│  ├─ postcss.config.mjs
-│  ├─ public
-│  │  └─ slides
-│  │     ├─ ending
-│  │     │  ├─ end-balance.png
-│  │     │  ├─ end-big.png
-│  │     │  └─ end-love.png
-│  │     ├─ intro
-│  │     │  ├─ intro-1.png
-│  │     │  └─ intro-2.png
-│  │     ├─ problem
-│  │     │  ├─ q1-problem.png
-│  │     │  ├─ q2-problem.png
-│  │     │  ├─ q3-problem.png
-│  │     │  ├─ q4-problem.png
-│  │     │  └─ q5-problem.png
-│  │     ├─ result
-│  │     │  ├─ q1-A-result-1.png
-│  │     │  ├─ q1-A-result-2.png
-│  │     │  ├─ q1-B-result-1.png
-│  │     │  ├─ q1-B-result-2.png
-│  │     │  ├─ q2-A-result-1.png
-│  │     │  ├─ q2-A-result-2.png
-│  │     │  ├─ q2-B-result-1.png
-│  │     │  ├─ q2-B-result-2.png
-│  │     │  ├─ q3-A-result-1.png
-│  │     │  ├─ q3-A-result-2.png
-│  │     │  ├─ q3-B-result-1.png
-│  │     │  ├─ q3-B-result-2.png
-│  │     │  ├─ q4-A-result-1.png
-│  │     │  ├─ q4-A-result-2.png
-│  │     │  ├─ q4-B-result-1.png
-│  │     │  ├─ q4-B-result-2.png
-│  │     │  ├─ q5-A-result-1.png
-│  │     │  ├─ q5-A-result-2.png
-│  │     │  ├─ q5-B-result-1.png
-│  │     │  └─ q5-B-result-2.png
-│  │     └─ title
-│  │        └─ title.png
-│  └─ tsconfig.json
-├─ README.md
-└─ repomix-output.xml
+- **パラメーター設計**: 専門用語を使わず、「お金（利益）」と「信用（社会的責任）」の2つのパラメーターに絞り込み、選択によってどう変動するかを視覚化。
+- **ポジティブな体験**: 卒業生を祝うイベントであるため、バッドエンドは用意せず、どの選択をしてもそれぞれの良さがある3つの「トゥルーエンド（愛され企業/ビッグ企業/バランス企業）」に分岐するようシナリオを設計しました。
+
+## 機能と特徴
+
+- **ステート駆動のシナリオ進行**: Reactの `useState` を用いて、スライド画像とパラメーター（お金・信用）、およびフェーズ（問題提示・結果・エンディング）をシームレスに切り替えます。
+- **多数決を反映するUI**: スクリーンに大きく「A」と「B」の選択肢を表示し、体育館の子どもたちの声や挙手（多数決）を受けて操作者がボタンをクリックして進行します。
+- **手動エンディング切替機能（要望対応）**: 「別の結末も見てみたい」という保護者・児童からのフィードバックに応え、エンディング到達後に強制的に他の結末スライドへ遷移できるフェールセーフ機能を実装しています。
+
+## システム設計のこだわり（現場運用のための工夫）
+
+本番は**「Wi-Fi環境がない体育館」**で実施されることを前提として設計しました。
+
+- **ローカル環境での完全動作**: 外部APIやデータベースに依存せず、すべてのロジックをフロントエンド（クライアントサイド）に集約しています。
+- **画像最適化の無効化**: Next.js の `<Image>` コンポーネントにおいて意図的に `unoptimized={true}` を設定し、ネットワーク状況による画像遅延やキャッシュエラーを防ぎ、ローカルアセットを確実かつ高速にレンダリングさせています。
+- **AIによるアセット生成**: 開発期間が限られていたため、ゲームのキービジュアルやスライド用のイラスト類は `NotebookLM` などの生成AIを活用して一貫したトーンで作成し、工数を大幅に削減しました。
+
+## 技術スタック
+
+- **フレームワーク:** Next.js 16 (App Router)
+- **言語:** TypeScript
+- **スタイリング:** Tailwind CSS
+- **画像デザイン:** NotebookLM (AI画像生成), Canva
+
+## ローカル環境での実行
+
+本番環境（オフライン）を想定したローカルサーバーの起動手順です。
+
+```bash
+# クローンとディレクトリ移動
+git clone [https://github.com/takahiro-hirano67/board-game-circle-recreation.git](https://github.com/takahiro-hirano67/board-game-circle-recreation.git)
+cd board-game-circle-recreation/my-app
+
+# 依存関係のインストール
+npm install
+
+# 開発サーバーの起動
+npm run dev
 
 ```
+
+ブラウザで `http://localhost:3000` にアクセスすると、自動的に `/game` にリダイレクトされ、シミュレーションを開始できます。
