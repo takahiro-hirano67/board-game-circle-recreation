@@ -40,92 +40,656 @@ The content is organized as follows:
 </file_summary>
 
 <directory_structure>
-.gitignore
-my-app/.gitignore
-my-app/app/favicon.ico
-my-app/app/game/page.tsx
-my-app/app/globals.css
-my-app/app/layout.tsx
-my-app/app/page.tsx
-my-app/eslint.config.mjs
-my-app/next.config.ts
-my-app/package.json
-my-app/postcss.config.mjs
-my-app/public/slides/ending/end-balance.png
-my-app/public/slides/ending/end-big.png
-my-app/public/slides/ending/end-love.png
-my-app/public/slides/intro/intro-1.png
-my-app/public/slides/intro/intro-2.png
-my-app/public/slides/problem/q1-problem.png
-my-app/public/slides/problem/q2-problem.png
-my-app/public/slides/problem/q3-problem.png
-my-app/public/slides/problem/q4-problem.png
-my-app/public/slides/problem/q5-problem.png
-my-app/public/slides/result/q1-A-result-1.png
-my-app/public/slides/result/q1-A-result-2.png
-my-app/public/slides/result/q1-B-result-1.png
-my-app/public/slides/result/q1-B-result-2.png
-my-app/public/slides/result/q2-A-result-1.png
-my-app/public/slides/result/q2-A-result-2.png
-my-app/public/slides/result/q2-B-result-1.png
-my-app/public/slides/result/q2-B-result-2.png
-my-app/public/slides/result/q3-A-result-1.png
-my-app/public/slides/result/q3-A-result-2.png
-my-app/public/slides/result/q3-B-result-1.png
-my-app/public/slides/result/q3-B-result-2.png
-my-app/public/slides/result/q4-A-result-1.png
-my-app/public/slides/result/q4-A-result-2.png
-my-app/public/slides/result/q4-B-result-1.png
-my-app/public/slides/result/q4-B-result-2.png
-my-app/public/slides/result/q5-A-result-1.png
-my-app/public/slides/result/q5-A-result-2.png
-my-app/public/slides/result/q5-B-result-1.png
-my-app/public/slides/result/q5-B-result-2.png
-my-app/public/slides/title/title.png
-my-app/tsconfig.json
+docs/
+  ゲーム構想.md
+  スライド構成.md
+my-app/
+  app/
+    game/
+      page.tsx
+    favicon.ico
+    globals.css
+    layout.tsx
+    page.tsx
+  public/
+    slides/
+      ending/
+        end-balance.png
+        end-big.png
+        end-love.png
+      intro/
+        intro-1.png
+        intro-2.png
+      problem/
+        q1-problem.png
+        q2-problem.png
+        q3-problem.png
+        q4-problem.png
+        q5-problem.png
+      result/
+        q1-A-result-1.png
+        q1-A-result-2.png
+        q1-B-result-1.png
+        q1-B-result-2.png
+        q2-A-result-1.png
+        q2-A-result-2.png
+        q2-B-result-1.png
+        q2-B-result-2.png
+        q3-A-result-1.png
+        q3-A-result-2.png
+        q3-B-result-1.png
+        q3-B-result-2.png
+        q4-A-result-1.png
+        q4-A-result-2.png
+        q4-B-result-1.png
+        q4-B-result-2.png
+        q5-A-result-1.png
+        q5-A-result-2.png
+        q5-B-result-1.png
+        q5-B-result-2.png
+      title/
+        title.png
+  .gitignore
+  eslint.config.mjs
+  next.config.ts
+  package.json
+  postcss.config.mjs
+  tsconfig.json
 README.md
 </directory_structure>
 
 <files>
 This section contains the contents of the repository's files.
 
-<file path=".gitignore">
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+<file path="docs/ゲーム構想.md">
+# 参加型経営シミュレーション
 
-# dependencies
-/node_modules
-/.pnp
-.pnp.js
+## コンセプト
 
-# testing
-/coverage
+物語形式+選択によって結末が変わる経営シュミレーションゲーム
 
-# next.js
-/.next/
-/out/
+## 概要
 
-# production
-/build
+6年生のみなさんには、ある有名な会社（お菓子メーカーなど）の社長になってもらう。
 
-# misc
-.DS_Store
-*.pem
+経営の中で生じる課題について、A or Bのどちらかの選択をしてもらう。（多数決・その場の様子）
 
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
+ライバル会社との競争もシナリオに取り入れる。
 
-# local env files
-.env*.local
-.env
+## 背景
 
-# vercel
-.vercel
+6年生を送る会の出し物の依頼。
 
-# typescript
-*.tsbuildinfo
-next-env.d.ts
+経営学部の学生が行うレクリエーションとして、社長を追体験しながら企業の意思決定を体験してもらい、学びにもなり出し物を目指す。
+
+利き手に合わせて経営上の考え方や専門用語は適切に抽象化する。
+
+## 学べる概念
+
+- 企業の目的
+    - 利益の追求
+    - 社会的責任（お金だけじゃやっていけない）
+        - ステークホルダー
+        - ESG経営（環境、社会、企業統治）
+        - など
+
+## 基本情報
+
+- 聞き手: 6年生50人程度（+他学年の兄弟や保護者）
+- 日付: 3/20
+- 会場: 体育館
+- 持ち時間: 10分〜15分程度
+    - 設問は5問程度
+
+## 技術的な仕様（参考）
+
+- CanvaスライドとWebページを用いる
+- Webページ内にCanvaスライドを埋め込み、スライド下部にAとBの選択肢を示す<button>タグとして表示(扉のようなイメージ+デザイン)
+- オフラインで実行できるよう備えておく（開発サーバーでの実行・PDF化など）
+- 選択によって表示するコンポーネントを切り替え、選択に対応するCanvaスライドを表示
+    - Canvaスライドは複数用意するが、選択肢固有の箇所とどちらの選択でも共通する箇所を用意して工数削減+必要以上に枝分かれさせないように。
+- 「お金」(売上や資本金などの概念を抽象化したもの)を共通コンポーネントに表示して選択肢によって値を増減させる
+    - 案: 裏に「社会的信用」の概念(フラグ管理)を実装して選択肢に応じて結末の企業イメージが変わるのは？
+        - 儲からない選択でも信用やイメージは向上するかもしれない
+        - ※バッドエンドは避けたいところ
+            - バッドエンド分岐じゃなくてトゥルーエンド分岐のイメージで
+
+## 設問＋値の変動例
+
+実際のシナリオでは専門用語を抽象化する or 省く
+
+- **物価高によってお菓子を作るために必要なお金に余裕がなくなってきた。どうしよう？**
+    - A: 値上げする
+        - プラス要素: お金が増える, 投資家からの反応が良い
+        - マイナス要素:
+            - 消費者からマイナスイメージ
+    - B: 維持する
+        - プラス要素: お金は維持。無駄を減らすことで製造原価を削減できた。
+- **どんな新商品を作ろう？**
+    - A: 人気のお菓子にならって砂糖をたっぷり使ったイチゴ味のお菓子
+        - お金+200, 安定した売上
+    - B: 「体にいい」お菓子を目指して砂糖は使わず自然な甘さのお菓子
+        - お金+100, すぐにはたくさん売れなかったが、健康重視の一部の層に強く支持された
+
+## **全体シナリオ構成案**
+
+---
+
+## **① オープニング（1分）**
+
+### ● ナレーション
+
+> 「みなさん、ようこそ！
+>
+> 今日からみんなは “お菓子メーカーの社長” です！
+>
+> 君たちが出す決断で、会社の未来が変わります。
+>
+> 売上・信用・社員の気持ち…いろんなことを考えながら、
+>
+> 最高の会社をつくっていきましょう！」
+
+（スクリーンに「社長就任おめでとう！」の画面）
+
+### ● ゲージ初期値
+
+- お金：1000
+- 信用：1
+
+---
+
+## **② 導入ストーリー（30秒）**
+
+> 「あなたの会社は、全国で人気のお菓子メーカー。
+>
+> けれど、時代が変わるといろんな問題が出てきます。
+>
+> 今日は、社長としていくつかの“決断”を下してもらいます！
+>
+> それでは最初の問題です！」
+
+（ここから選択肢ゲームへ）
+
+---
+
+## **③ 経営シミュレーション（選択肢5問・7〜10分）**
+
+問ごとに「A or B」で多数決 → 画面遷移。
+
+お金・信用ゲージが動き、短い結果コメントが入る。
+
+---
+
+## **④ 最終結果（1分）**
+
+「お金」「信用」の最終ゲージに応じて
+
+**3つのエンディングいずれかへ自然につながるように構成**。
+
+### ● エンディング分岐
+
+### **① みんなに愛される会社エンド（信用が高い）**
+
+> 「お客さん、地域の人、社員のみんな…
+>
+> たくさんの“応援”を受ける、愛され企業になりました！」
+
+### **② 成長するビッグ企業エンド（お金が高い）**
+
+> 「売上は順調！ 新しいことにも挑戦できる、
+>
+> 成長する大企業になりました！」
+
+### **③ バランスの取れたハッピー企業エンド（両方そこそこ）**
+
+> 「お金も大切、みんなの笑顔も大切。
+>
+> 社長の判断で、未来に向かって進む素敵な会社になりました！」
+
+※ どのエンディングもポジティブにすることでバッドエンドは回避
+
+---
+
+## **⑤ メッセージ・まとめ（30秒）**
+
+### ● ナレーション
+
+> 「会社を動かすって、実は“お金だけ”じゃなくて
+>
+> 社会や環境、みんなの気持ちも大事なんだね。
+>
+> 今日決めたことが、未来の会社をつくっていきます。
+>
+> 6年生のみんな、卒業おめでとうございます！」
+
+（拍手→退場・次の演目へ）
+
+---
+
+## 設問案
+
+### **問1：新商品をつくる！**
+
+**テーマ：商品企画（短期の売れ行き vs 長期のブランド）**
+
+A：甘くて人気が出そうなイチゴ味
+
+B：体にやさしい健康お菓子
+
+→ 子どもがワクワクする「企画系」で盛り上がる。
+
+---
+
+### **問2：材料費が上がってきた！**
+
+**テーマ：コスト・値上げ**
+
+A：値上げしてしっかり儲ける
+
+B：値段はそのまま、ムダを減らして工夫
+
+→ 「お金」か「信用」どちらを優先するかを初回に体験。
+
+---
+
+### **問3：パッケージをどうする？**
+
+**テーマ：環境**
+
+A：エコ素材のパッケージ
+
+B：安い普通のパッケージ
+
+→ 信用ゲージが大きく動く「社会的責任」問題。
+
+---
+
+### **問4：ライバル会社が攻めてきた！**
+
+**テーマ：競争戦略**
+
+A：CMを増やす
+
+B：商品研究に投資
+
+→ 「すぐ効く策」か「長期的に強くなる策」か。
+
+---
+
+### **問5：会社の雰囲気をよくするには？**
+
+**テーマ：社員の幸福（内部価値）**
+
+A：社員イベントを開催
+
+B：イベントはやめて製造に集中
+
+→ 最後は“人に優しい会社づくり”の選択。
+
+---
+
+## 標準スライド構成
+
+- タイトル
+- 説明（数枚）
+- 分岐点1（問題発生）
+    - 分岐1-A 結果
+    - 分岐1-B 結果
+- 分岐点2（問題発生）
+    - 分岐2-A 結果
+    - 分岐2-B 結果
+- 分岐点3（問題発生）
+    - 分岐3-A 結果
+    - 分岐3-B 結果
+- 分岐点4（問題発生）
+    - 分岐4-A 結果
+    - 分岐4-B 結果
+- 分岐点5（問題発生）
+    - 分岐5-A 結果
+    - 分岐5-B 結果
+- 分岐点エンド
+    - エンドA
+    - エンドB
+    - エンドC
+
+---
+
+## 保護者からのフィードバック
+
+最後に別の結末も見れるように
+</file>
+
+<file path="docs/スライド構成.md">
+## オープニング・導入スライド
+
+### ① タイトルスライド
+
+**スライド表示:** 大きなお菓子工場と、社長のイス（シルエットなど）、カラフルなお菓子のイラスト。
+
+**画面上の文字:** 「きみが社長だ！～お菓子メーカー大成功への道～」
+
+**司会セリフ案:**
+
+> 「6年生のみなさん、ご卒業おめでとうございます！私たち経営学部の学生から、今日は特別なお祝いのゲームを用意しました！
+>
+> その名も、『きみが社長だ！お菓子メーカー大成功への道』です！
+>
+> 今日からみんなには、ある有名な“お菓子メーカーの社長”になってもらいます！」
+
+---
+
+### ② 導入ストーリー（状況説明）スライド
+
+**スライド表示:** 新しいスーツを着た小学生（社長）が、社員たちから「よろしくお願いします！」とお辞儀されているイラスト。
+
+**画面上の文字:** 「今日からあなたが社長です！ みんなの決断で未来が変わる！」
+
+**司会セリフ案:**
+
+> 「あなたの会社は、全国の子どもたちに大人気のお菓子を作っています。
+>
+> でも、会社を続けていくと、『困った問題』がたくさん起きます。
+>
+> 社長であるみなさんには、これから5つの大事な『決断』をしてもらいます。
+>
+> AかB、どちらにするか、みんなの多数決で会社の未来が決まりますよ！」
+
+---
+
+### ③ ルール説明（パラメータ）スライド
+
+**スライド表示:** 画面の左右に2つの大きなアイコンとゲージ。
+
+左側：「お金（コインのイラスト）」 / 右側：「信用（ハートや星のイラスト）」
+
+**画面上の文字:** 「大事なのは『お金』と『信用』！」
+
+**司会セリフ案:**
+
+> 「社長として考えるヒントは2つ！
+>
+> 1つ目は『お金』。会社を続けて、新しいお菓子を作るには絶対にお金が必要です。
+>
+> 2つ目は『信用』。これは、お客さんや社会から『どれくらい愛されているか』というパワーです。
+>
+> どっちの選択肢を選べば、『お金』と『信用』がどう動くか…社長のセンスで予想してみてくださいね！」
+
+---
+
+### ④ ゲーム開始（ステータス確認）スライド
+
+**スライド表示:** 初期ゲージの表示。
+
+【お金：1000】【信用：1】のゲージがピカッと光る。
+
+**画面上の文字:** 「準備はいいかな？ 最初の問題スタート！」
+
+**司会セリフ案:**
+
+> 「今、会社には『お金が1000』、『信用が1』あります。
+>
+> さあ、みんなの会社は、これからどんな会社に成長していくのでしょうか！
+>
+> 社長、準備はいいですか？ それでは、第1問にいってみましょう！」
+
+---
+
+## 第1問：コスト・値上げ
+
+### 分岐1問題スライド
+
+**スライド表示:** 困った顔の社長と、右肩上がりの「材料費」グラフのイラスト。
+
+**選択肢A:** 値上げしてしっかり儲ける！
+
+**選択肢B:** 値段はそのまま、ムダを減らして工夫！
+
+**司会セリフ案:** 「社長、大変です！お菓子を作るための小麦粉や砂糖の値段が上がってしまいました。このままだと会社のお金が減ってしまいます。社長、どうしますか？」
+
+### 分岐1-A結果スライド
+
+**スライド表示:** お金が増えて喜ぶ社長と、少し残念そうな顔のお客さんのイラスト。
+
+**パラメータ変動:** お金 ＋200 / 信用 −1
+
+**司会セリフ案:** 「無事にお金は増えました！でも、お客さんからは『高くなったなぁ』と少しがっかりされてしまったようです。」
+
+### 分岐1-B結果スライド
+
+**スライド表示:** 工場で社員が工夫しているイラストと、笑顔のお客さん。
+
+**パラメータ変動:** お金 ±0 / 信用 ＋2
+
+**司会セリフ案:** 「みんなで工夫してムダをなくしました！お金はドカンとは増えませんでしたが、お客さんからは『値段そのままで嬉しい！』と会社のイメージがアップしました！」
+
+---
+
+## 第2問：商品企画
+
+### 分岐2問題スライド
+
+**スライド表示:** 新商品のアイデアを考えているイラスト。イチゴと野菜の対比。
+
+**選択肢A:** 甘くて大人気の「たっぷりイチゴ味」
+
+**選択肢B:** 体にやさしい「お砂糖ゼロ健康お菓子」
+
+**司会セリフ案:** 「次は新商品の開発です！どんなお菓子を作れば、みんな喜んでくれるでしょうか？社長のセンスの見せ所です！」
+
+### 分岐2-A結果スライド
+
+**スライド表示:** スーパーでお菓子が飛ぶように売れているイラスト。
+
+**パラメータ変動:** お金 ＋300 / 信用 ＋1
+
+**司会セリフ案:** 「大ヒット！お店に出した瞬間、飛ぶように売れて会社のお金がグンと増えました！」
+
+### 分岐2-B結果スライド
+
+**スライド表示:** お母さんやお父さんが笑顔でお菓子を買っているイラスト。
+
+**パラメータ変動:** お金 ＋100 / 信用 ＋3
+
+**司会セリフ案:** 「爆発的なヒットではありませんが、『子どもに安心して食べさせられる！』と保護者の皆さんから強い信頼を得ました！」
+
+---
+
+## 第3問：環境への配慮
+
+### 分岐3問題スライド
+
+**スライド表示:** お菓子の箱（パッケージ）の素材を選んでいるイラスト。
+
+**選択肢A:** 地球にやさしい「エコ素材」（ちょっと高い）
+
+**選択肢B:** いつも通りの「普通の素材」（安くてお得）
+
+**司会セリフ案:** 「お菓子を入れる箱のデザインが決まりました。でも、どの素材で作るか悩んでいます。地球を守るか、コストを下げるか…社長、お願いします！」
+
+### 分岐3-A結果スライド
+
+**スライド表示:** ニュースや新聞で会社が褒められているイラスト。
+
+**パラメータ変動:** お金 −100 / 信用 ＋4
+
+**司会セリフ案:** 「材料費はかかってしまいましたが、『地球にやさしい素晴らしい会社だ！』とニュースで大絶賛されました！」
+
+### 分岐3-B結果スライド
+
+**スライド表示:** 貯金箱にお金が貯まるイラスト。
+
+**パラメータ変動:** お金 ＋200 / 信用 −1
+
+**司会セリフ案:** 「安く箱を作れたので、しっかり利益が出ました！ただ、環境を気にする一部のお客さんからは少し厳しい声もありました。」
+
+---
+
+## 第4問：競争戦略
+
+### 分岐4問題スライド
+
+**スライド表示:** ライバル会社がピカピカの新商品を出してドヤ顔をしているイラスト。
+
+**選択肢A:** テレビCMをたくさん流して目立つ！
+
+**選択肢B:** もっと美味しくなる「新しい機械」を買う！
+
+**司会セリフ案:** 「大ピンチ！ライバル会社がすごいお菓子を出してきました。うちの会社も負けていられません。どうやって対抗しましょうか？」
+
+### 分岐4-A結果スライド
+
+**スライド表示:** テレビに会社のお菓子が映り、子どもたちが指差しているイラスト。
+
+**パラメータ変動:** お金 ＋200 / 信用 ＋1
+
+**司会セリフ案:** 「CM効果はバツグン！『あ、テレビで見たお菓子だ！』とたくさん売れて、ライバルに打ち勝ちました！」
+
+### 分岐4-B結果スライド
+
+**スライド表示:** 一口食べて「美味しい！」と感動しているお客さんのイラスト。
+
+**パラメータ変動:** お金 −100 / 信用 ＋3
+
+**司会セリフ案:** 「機械を買うお金はかかりましたが、味が劇的にレベルアップ！『こっちの会社のお菓子の方が美味しい！』と熱烈なファンが増えました！」
+
+---
+
+## 第5問：社員の幸福
+
+### 分岐5問題スライド
+
+**スライド表示:** 疲れ切ってヘトヘトになっている社員たちのイラスト。
+
+**選択肢A:** 楽しい社員お疲れ様パーティーを開く！
+
+**選択肢B:** パーティーは我慢して、ひたすらお菓子を作る！
+
+**司会セリフ案:** 「これが最後の決断です！毎日たくさんお菓子を作ってくれた社員のみんなが、少し疲れているみたいです。社長、最後にどんな声をかけますか？」
+
+### 分岐5-A結果スライド
+
+**スライド表示:** 社員全員が笑顔でジュースで乾杯しているイラスト。
+
+**パラメータ変動:** お金 −100 / 信用 ＋4
+
+**司会セリフ案:** 「パーティーの費用はかかりましたが、社員の笑顔が爆発！『この会社でずっと働きたい！』と会社の雰囲気が最高になりました！」
+
+### 分岐5-B結果スライド
+
+**スライド表示:** 山のように積み上げられたお菓子の箱と売上グラフ。
+
+**パラメータ変動:** お金 ＋300 / 信用 −2
+
+**司会セリフ案:** 「休まず作ったおかげで、過去最高の売上を記録しました！ただ、社員のみんなは少しだけお休みが欲しかったみたいです。」
+
+---
+
+## 最終結果発表・エンディングスライド
+
+### 全ルート共通：結果発表前フリ・スライド
+
+**スライド表示:** ドラムロールのイラストや、「運命の最終結果発表…！」と書かれたドキドキ感のある画面。
+
+**司会セリフ案:** 「さあ、5つの難しい決断、お疲れ様でした！みんなの選択によって、『お金』と『信用』がいろいろと変化しましたね。みんなが社長として導いた会社は、一体どんな未来を迎えるのでしょうか……結果発表です！！」
+
+---
+
+### ① みんなに愛される会社エンド（信用が高い場合）
+
+**テーマ:** ESG・ステークホルダー重視
+
+**スライド表示:** 地域の人たち、笑顔の社員、子どもたちに囲まれて、みんなから「ありがとう！」と言われている温かいイラスト。
+
+**画面上の文字:** 「みんなの笑顔あふれる！地域ナンバーワン愛され企業✨」
+
+**司会セリフ案:**
+
+> 「おめでとうございます！みんなの会社は、『みんなに愛される会社』になりました！
+>
+> お金をドカンと稼ぐことよりも、地球の環境や、お客さんの健康、そして一緒に働く社員のみんなを一番に考えた、とっても優しい社長でしたね。
+>
+> ニュースでも『素晴らしい会社だ！』と大評判！これからもたくさんの人を笑顔にする、最高の会社として続いていくでしょう！」
+
+---
+
+### ② 成長するビッグ企業エンド（お金が高い場合）
+
+**テーマ:** 利益追求・投資と成長
+
+**スライド表示:** ピカピカの巨大なビルが建ち、世界中にトラックや飛行機でお菓子を運んでいるダイナミックなイラスト。
+
+**画面上の文字:** 「売上絶好調！世界にはばたく超ビッグ企業🏢」
+
+**司会セリフ案:**
+
+> 「おめでとうございます！みんなの会社は、『成長する大企業』になりました！
+>
+> 会社を続けるために絶対に欠かせない『お金（利益）』をしっかり生み出す、とっても頼もしい社長でしたね！
+>
+> 稼いだお金を使って、もっとすごい機械を買ったり、世界中に新しいお店を出したりして、誰もが知っている超有名なお菓子メーカーに大成長しました！」
+
+---
+
+### ③ バランスの取れたハッピー企業エンド（両方そこそこの場合）
+
+**テーマ:** 利益と社会的責任の両立
+
+**スライド表示:** しっかりと利益（お金の袋やグラフ）を出しながら、社員やお客さんもニッコリ笑っている、バランスの良いイラスト。
+
+**画面上の文字:** 「お金も笑顔もゲット！バランス最高のハッピー企業🤝」
+
+**司会セリフ案:**
+
+> 「おめでとうございます！みんなの会社は、『バランスの取れたハッピー企業』になりました！
+>
+> 会社を大きくするための『お金』も大事にしつつ、周りの人からの『信用』もしっかり守る、とっても賢いバランス感覚を持った社長でしたね！
+>
+> 安定して長く続く、みんなが安心して働ける素晴らしい会社になりました！」
+
+---
+
+## メッセージ・まとめ（エンディング後の締めくくり）
+
+**スライド表示:** 「会社ってなんだろう？」という文字と、これまでの選択肢を振り返るような小さな写真やイラストのまとめ。最後に「卒業おめでとう！」のメッセージ。
+
+**司会セリフ案:**
+
+> 「今日、みんなには社長として色々な決断をしてもらいました。
+>
+> 会社って、ただ『お金』を稼げばいいだけじゃないんです。社会を良くすること、環境を守ること、そして関わるみんなを笑顔にすることも、同じくらい大切な会社の役割なんですね。（※ここで大学生としての学びを少しアピール）
+>
+> 4月から中学生になるみんなも、これからの人生でたくさんの『選択』をする時が来ます。今日の社長さんみたいに、周りのことも考えながら、自分だけの素敵な未来を作っていってくださいね！
+>
+> 6年生のみなさん、ご卒業おめでとうございます！！」
+</file>
+
+<file path="my-app/app/globals.css">
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
 </file>
 
 <file path="my-app/.gitignore">
@@ -170,35 +734,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-</file>
-
-<file path="my-app/app/globals.css">
-@import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
 </file>
 
 <file path="my-app/eslint.config.mjs">
@@ -272,6 +807,171 @@ const config = {
 export default config;
 </file>
 
+<file path="my-app/app/layout.tsx">
+import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import "./globals.css";
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  title: "経営シミュレーションゲーム",
+  description: "6年生を送る会に実施する経営シミュレーションゲームで使用するアプリです。",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="ja" suppressHydrationWarning>
+      <body
+        suppressHydrationWarning
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      >
+        {children}
+      </body>
+    </html>
+  );
+}
+</file>
+
+<file path="my-app/app/page.tsx">
+import { redirect } from "next/navigation";
+
+export default function Home() {
+
+  // リダイレクト専用
+  redirect("/game")
+
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
+
+    </div>
+  );
+}
+</file>
+
+<file path="my-app/tsconfig.json">
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": ["./*"]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
+    "**/*.mts"
+, "app/v1/page.tsx"  ],
+  "exclude": ["node_modules"]
+}
+</file>
+
+<file path="README.md">
+# board-game-circle-recreation
+
+6年生を送る会に実施する経営シミュレーションゲームで使用するアプリです。
+
+本番はオフライン環境でもいいように、
+ローカルサーバーを立てて実行することを想定しています。
+
+ベースとなった画像(スライド)はNotebookLMで作成しています。
+
+[Vercel](https://board-game-circle-recreation.vercel.app/game)
+
+## ディレクトリ構造
+
+```
+board-game-circle-recreation
+├─ my-app
+│  ├─ app
+│  │  ├─ favicon.ico
+│  │  ├─ game
+│  │  │  └─ page.tsx
+│  │  ├─ globals.css
+│  │  ├─ layout.tsx
+│  │  └─ page.tsx
+│  ├─ eslint.config.mjs
+│  ├─ next.config.ts
+│  ├─ package-lock.json
+│  ├─ package.json
+│  ├─ postcss.config.mjs
+│  ├─ public
+│  │  └─ slides
+│  │     ├─ ending
+│  │     │  ├─ end-balance.png
+│  │     │  ├─ end-big.png
+│  │     │  └─ end-love.png
+│  │     ├─ intro
+│  │     │  ├─ intro-1.png
+│  │     │  └─ intro-2.png
+│  │     ├─ problem
+│  │     │  ├─ q1-problem.png
+│  │     │  ├─ q2-problem.png
+│  │     │  ├─ q3-problem.png
+│  │     │  ├─ q4-problem.png
+│  │     │  └─ q5-problem.png
+│  │     ├─ result
+│  │     │  ├─ q1-A-result-1.png
+│  │     │  ├─ q1-A-result-2.png
+│  │     │  ├─ q1-B-result-1.png
+│  │     │  ├─ q1-B-result-2.png
+│  │     │  ├─ q2-A-result-1.png
+│  │     │  ├─ q2-A-result-2.png
+│  │     │  ├─ q2-B-result-1.png
+│  │     │  ├─ q2-B-result-2.png
+│  │     │  ├─ q3-A-result-1.png
+│  │     │  ├─ q3-A-result-2.png
+│  │     │  ├─ q3-B-result-1.png
+│  │     │  ├─ q3-B-result-2.png
+│  │     │  ├─ q4-A-result-1.png
+│  │     │  ├─ q4-A-result-2.png
+│  │     │  ├─ q4-B-result-1.png
+│  │     │  ├─ q4-B-result-2.png
+│  │     │  ├─ q5-A-result-1.png
+│  │     │  ├─ q5-A-result-2.png
+│  │     │  ├─ q5-B-result-1.png
+│  │     │  └─ q5-B-result-2.png
+│  │     └─ title
+│  │        └─ title.png
+│  └─ tsconfig.json
+├─ README.md
+└─ repomix-output.xml
+
+```
+</file>
+
 <file path="my-app/app/game/page.tsx">
 "use client";
 
@@ -279,9 +979,6 @@ import { useState } from "react";
 import Image from "next/image";
 
 // --- シナリオデータの定義 ---
-// ※全5問分のデータと新しいパス構造を反映
-// moneyDiff: お金
-// trustDiff: 信頼
 
 const SCENARIO = [
     {
@@ -329,6 +1026,9 @@ const SCENARIO = [
 // 進行フェーズの型定義
 type Phase = "title" | "intro1" | "intro2" | "problem" | "result1" | "result2" | "ending";
 
+// エンディングの種類
+type EndingType = "love" | "big" | "balance";
+
 export default function SimulationGame() {
     // --- 状態管理 ---
     const [money, setMoney] = useState(1000);
@@ -337,6 +1037,9 @@ export default function SimulationGame() {
     const [phase, setPhase] = useState<Phase>("title");
     const [currentStepIndex, setCurrentStepIndex] = useState(0);
     const [selectedChoice, setSelectedChoice] = useState<"A" | "B" | null>(null);
+
+    // 手動で他のエンディングを見るためのステート（エンディングを迎えた後に他の結末も見たいという要望）
+    const [manualEnding, setManualEnding] = useState<EndingType | null>(null);
 
     // 現在の問題データ
     const currentQuestion = SCENARIO[currentStepIndex];
@@ -379,8 +1082,14 @@ export default function SimulationGame() {
         }
     };
 
-    // エンディングの判定ロジック（要調整）
+    // エンディングの判定ロジック
     const getEndingSlide = () => {
+        // 手動でボタンが押されている場合は、その結末を優先して返す
+        if (manualEnding === "love") return "/slides/ending/end-love.png";
+        if (manualEnding === "big") return "/slides/ending/end-big.png";
+        if (manualEnding === "balance") return "/slides/ending/end-balance.png";
+
+        // 本来の結末（自動判定）
         if (trust >= 12) return "/slides/ending/end-love.png"; // 愛され企業エンド
         if (money >= 1800) return "/slides/ending/end-big.png"; // ビッグ企業エンド
         return "/slides/ending/end-balance.png"; // バランス企業エンド
@@ -489,10 +1198,44 @@ export default function SimulationGame() {
                         </button>
                     )}
 
+                    {/* エンディング時のUI */}
                     {phase === "ending" && (
-                        <div>
-                            <div className="text-3xl font-bold text-gray-700 bg-yellow-100 py-4 px-8 rounded-full">🎉 卒業おめでとう！社長、お疲れ様でした！ 🎉</div>
-                            <div className="mt-50">他のエンディングも見る</div>
+                        <div className="flex flex-col items-center gap-2 w-full">
+                            <div className="text-2xl md:text-3xl font-bold text-gray-700 bg-yellow-100 py-2 px-8 rounded-full">
+                                🎉 卒業おめでとう！社長、お疲れ様でした！ 🎉
+                            </div>
+                            
+                            {/* 他の結末を見るためのボタン群 */}
+                            <div className="flex items-center gap-3 mt-2">
+                                <span className="text-sm font-bold text-gray-500">他の結末を見る：</span>
+                                <button 
+                                    onClick={() => setManualEnding("love")} 
+                                    className={`py-2 px-4 rounded-full font-bold transition-all ${manualEnding === "love" ? "bg-pink-600 text-white shadow-inner" : "bg-pink-100 text-pink-700 hover:bg-pink-200"}`}
+                                >
+                                    愛され企業
+                                </button>
+                                <button 
+                                    onClick={() => setManualEnding("big")} 
+                                    className={`py-2 px-4 rounded-full font-bold transition-all ${manualEnding === "big" ? "bg-blue-600 text-white shadow-inner" : "bg-blue-100 text-blue-700 hover:bg-blue-200"}`}
+                                >
+                                    ビッグ企業
+                                </button>
+                                <button 
+                                    onClick={() => setManualEnding("balance")} 
+                                    className={`py-2 px-4 rounded-full font-bold transition-all ${manualEnding === "balance" ? "bg-green-600 text-white shadow-inner" : "bg-green-100 text-green-700 hover:bg-green-200"}`}
+                                >
+                                    バランス企業
+                                </button>
+                                
+                                <div className="w-px h-6 bg-gray-300 mx-2"></div> {/* 区切り線 */}
+                                
+                                <button 
+                                    onClick={() => setManualEnding(null)} 
+                                    className={`py-2 px-4 rounded-full font-bold transition-all ${manualEnding === null ? "bg-gray-600 text-white shadow-inner" : "bg-gray-200 text-gray-700 hover:bg-gray-300"}`}
+                                >
+                                    自分たちの結末に戻す
+                                </button>
+                            </div>
                         </div>
                     )}
                 </div>
@@ -500,168 +1243,6 @@ export default function SimulationGame() {
         </div>
     );
 }
-</file>
-
-<file path="my-app/app/layout.tsx">
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-export const metadata: Metadata = {
-  title: "経営シミュレーションゲーム",
-  description: "6年生を送る会に実施する経営シミュレーションゲームで使用するアプリです。",
-};
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <html lang="ja" suppressHydrationWarning>
-      <body
-        suppressHydrationWarning
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-      </body>
-    </html>
-  );
-}
-</file>
-
-<file path="my-app/app/page.tsx">
-import { redirect } from "next/navigation";
-
-export default function Home() {
-
-  // リダイレクト専用
-  redirect("/game")
-
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-
-    </div>
-  );
-}
-</file>
-
-<file path="my-app/tsconfig.json">
-{
-  "compilerOptions": {
-    "target": "ES2017",
-    "lib": ["dom", "dom.iterable", "esnext"],
-    "allowJs": true,
-    "skipLibCheck": true,
-    "strict": true,
-    "noEmit": true,
-    "esModuleInterop": true,
-    "module": "esnext",
-    "moduleResolution": "bundler",
-    "resolveJsonModule": true,
-    "isolatedModules": true,
-    "jsx": "react-jsx",
-    "incremental": true,
-    "plugins": [
-      {
-        "name": "next"
-      }
-    ],
-    "paths": {
-      "@/*": ["./*"]
-    }
-  },
-  "include": [
-    "next-env.d.ts",
-    "**/*.ts",
-    "**/*.tsx",
-    ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts",
-    "**/*.mts"
-, "app/v1/page.tsx"  ],
-  "exclude": ["node_modules"]
-}
-</file>
-
-<file path="README.md">
-# board-game-circle-recreation
-
-6年生を送る会に実施する経営シミュレーションゲームで使用するアプリです。
-
-オフライン環境でもいいように、
-ローカルサーバーを立てて実行することを想定しています。
-
-## ディレクトリ構造
-
-
-```
-board-game-circle-recreation
-├─ my-app
-│  ├─ app
-│  │  ├─ favicon.ico
-│  │  ├─ game
-│  │  │  └─ page.tsx
-│  │  ├─ globals.css
-│  │  ├─ layout.tsx
-│  │  └─ page.tsx
-│  ├─ eslint.config.mjs
-│  ├─ next.config.ts
-│  ├─ package-lock.json
-│  ├─ package.json
-│  ├─ postcss.config.mjs
-│  ├─ public
-│  │  └─ slides
-│  │     ├─ ending
-│  │     │  ├─ end-balance.png
-│  │     │  ├─ end-big.png
-│  │     │  └─ end-love.png
-│  │     ├─ intro
-│  │     │  ├─ intro-1.png
-│  │     │  └─ intro-2.png
-│  │     ├─ problem
-│  │     │  ├─ q1-problem.png
-│  │     │  ├─ q2-problem.png
-│  │     │  ├─ q3-problem.png
-│  │     │  ├─ q4-problem.png
-│  │     │  └─ q5-problem.png
-│  │     ├─ result
-│  │     │  ├─ q1-A-result-1.png
-│  │     │  ├─ q1-A-result-2.png
-│  │     │  ├─ q1-B-result-1.png
-│  │     │  ├─ q1-B-result-2.png
-│  │     │  ├─ q2-A-result-1.png
-│  │     │  ├─ q2-A-result-2.png
-│  │     │  ├─ q2-B-result-1.png
-│  │     │  ├─ q2-B-result-2.png
-│  │     │  ├─ q3-A-result-1.png
-│  │     │  ├─ q3-A-result-2.png
-│  │     │  ├─ q3-B-result-1.png
-│  │     │  ├─ q3-B-result-2.png
-│  │     │  ├─ q4-A-result-1.png
-│  │     │  ├─ q4-A-result-2.png
-│  │     │  ├─ q4-B-result-1.png
-│  │     │  ├─ q4-B-result-2.png
-│  │     │  ├─ q5-A-result-1.png
-│  │     │  ├─ q5-A-result-2.png
-│  │     │  ├─ q5-B-result-1.png
-│  │     │  └─ q5-B-result-2.png
-│  │     └─ title
-│  │        └─ title.png
-│  └─ tsconfig.json
-├─ README.md
-└─ repomix-output.xml
-
-```
 </file>
 
 </files>
